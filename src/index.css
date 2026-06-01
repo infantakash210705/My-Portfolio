@@ -1,0 +1,106 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { @apply border-dark-border; }
+  html { scroll-behavior: smooth; }
+  body {
+    @apply bg-dark-bg text-slate-100 font-body antialiased;
+    background-image: 
+      radial-gradient(ellipse at 20% 50%, rgba(0,212,255,0.04) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 20%, rgba(168,85,247,0.04) 0%, transparent 50%);
+  }
+  .dark body { @apply bg-dark-bg; }
+  .light body { @apply bg-slate-50 text-slate-900; }
+}
+
+@layer components {
+  .glass {
+    @apply bg-slate-100/70 dark:bg-white/5 backdrop-blur-md border border-black/5 dark:border-white/10 shadow-sm dark:shadow-none;
+  }
+  .glass-light {
+    @apply bg-white/80 backdrop-blur-md border border-white/60;
+  }
+  .neon-text {
+    text-shadow: 0 0 10px currentColor, 0 0 20px currentColor, 0 0 40px currentColor;
+  }
+  .cyber-border {
+    position: relative;
+    border: 1px solid rgba(0,212,255,0.3);
+  }
+  .cyber-border::before {
+    content: '';
+    position: absolute;
+    top: -1px; left: -1px; right: -1px; bottom: -1px;
+    background: linear-gradient(90deg, #00d4ff, #00ff88, #a855f7, #00d4ff);
+    background-size: 300% 100%;
+    border-radius: inherit;
+    z-index: -1;
+    animation: borderFlow 4s linear infinite;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .cyber-border:hover::before { opacity: 1; }
+
+  .section-title {
+    @apply font-display text-4xl md:text-5xl font-bold text-slate-800 dark:text-slate-100;
+  }
+  .gradient-text {
+    @apply bg-gradient-to-r from-cyan-600 via-teal-500 to-purple-600 dark:from-cyan-400 dark:via-teal-300 dark:to-purple-400 bg-clip-text text-transparent;
+  }
+  .btn-primary {
+    @apply px-6 py-3 bg-gradient-to-r from-cyan-500 to-teal-500 text-dark-bg font-display font-bold rounded-lg hover:from-cyan-400 hover:to-teal-400 transition-all duration-300 hover:shadow-[0_0_20px_rgba(0,212,255,0.4)] active:scale-95;
+  }
+  .btn-ghost {
+    @apply px-6 py-3 border border-cyan-500/50 text-cyan-600 dark:text-cyan-400 font-display font-semibold rounded-lg hover:bg-cyan-500/10 hover:border-cyan-400 transition-all duration-300;
+  }
+  .card {
+    @apply glass rounded-2xl p-6 hover:bg-black/[0.02] dark:hover:bg-white/[0.07] transition-all duration-300;
+  }
+  .skill-tag {
+    @apply px-3 py-1 bg-slate-200/50 dark:bg-dark-card border border-cyan-500/20 rounded-full text-xs font-mono text-cyan-600 dark:text-cyan-300 hover:border-cyan-500/60 hover:bg-cyan-500/10 transition-all duration-200;
+  }
+}
+
+@layer utilities {
+  .bg-cyber-grid {
+    background-image: linear-gradient(rgba(0,212,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,212,255,0.03) 1px, transparent 1px);
+    background-size: 50px 50px;
+  }
+  .scrollbar-hide::-webkit-scrollbar { display: none; }
+  .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+}
+
+/* Scroll progress bar */
+#scroll-progress {
+  position: fixed; top: 0; left: 0; height: 2px;
+  background: linear-gradient(90deg, #00d4ff, #00ff88, #a855f7);
+  z-index: 9999; transition: width 0.1s;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: #030712; }
+::-webkit-scrollbar-thumb { background: linear-gradient(#00d4ff, #a855f7); border-radius: 2px; }
+
+/* Typing cursor blink */
+.typing-cursor::after {
+  content: '|';
+  animation: blink 0.7s infinite;
+  color: #00d4ff;
+}
+@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+
+/* Particle canvas */
+#particle-canvas {
+  position: absolute; top: 0; left: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+}
+
+@keyframes borderFlow {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 300% 50%; }
+}
